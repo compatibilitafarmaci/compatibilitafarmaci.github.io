@@ -160,7 +160,7 @@ details.pairnote .note{padding:8px 0 0}
     return ['none','Nessun dato → NON in Y'];
   }
   function cvc(v){
-    if (!v) return ['none','Nessuna indicazione in tabella'];
+    if (!v) return ['none','Non Necessario'];
     const u = v.toUpperCase();
     if (u.startsWith('SI')) return ['bad','Da CVC: ' + v];
     if (u.startsWith('PREFERIBILE')) return ['warn','CVC preferibile' + v.slice('PREFERIBILE'.length)];
