@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16465c">
+<meta name="robots" content="noindex">
+<title>VERSIONE TEST (NON USARE) – Utility</title>
+<style>
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#14232c; --muted:#5a6b75; --line:#d5dee4; --accent:#16465c;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --info:#16465c; --info-bg:#e1edf3;
+  --display:"IBM Plex Sans Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f171c; --surface:#172229; --ink:#e4ecf0; --muted:#9aabb5; --line:#2b3a43; --accent:#7cc0dc;
+    --bad:#ff8a80; --bad-bg:#401a18; --info:#7cc0dc; --info-bg:#183442; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:16px}
+header{border-bottom:3px solid var(--accent);padding-bottom:10px;display:grid;gap:4px}
+h1{font:700 1.6rem/1.1 var(--display);margin:0;letter-spacing:.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.test{justify-self:start;background:var(--bad-bg);color:var(--bad);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.top a,.back{font-weight:600;color:var(--accent);text-decoration:none}
+.top a:hover,.back:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.foot{color:var(--muted);font-size:.82rem;margin:0}
+.box{background:var(--surface);border:1px solid var(--line);border-left:10px solid var(--accent);border-radius:10px;padding:18px;display:grid;gap:6px}
+.box h2{font:700 1.2rem var(--display);margin:0;color:var(--accent)}
+.box p{margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="./">← Home</a></nav>
+  <header>
+    <span class="test">Versione test – non usare</span>
+    <h1>Utility</h1>
+  </header>
+  <section class="box">
+    <h2>Sezione in preparazione</h2>
+    <p>I contenuti di questa sezione saranno aggiunti a breve.</p>
+  </section>
+  <p class="foot">Elaborazione di Andrea Giannini.</p>
+</div>
+</body>
+</html>
