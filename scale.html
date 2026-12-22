@@ -90,25 +90,25 @@ const S = {
   how:'Osserva, parla, poi stimola. Per ogni componente scegli la migliore risposta ottenuta. Se una componente non è valutabile scegli NT, non 1.',
   items:[
    {k:'E', t:'Apertura degli occhi (E)', o:[
-     [4,'Spontanea','Occhi aperti prima di qualsiasi stimolo'],
-     [3,'Al suono','Dopo richiesta a voce normale o alta'],
-     [2,'Alla pressione','Dopo stimolo pressorio (doloroso)'],
-     [1,'Nessuna','Mai, senza fattori che interferiscono'],
+     [4,'Spontaneamente','Occhi aperti prima di qualsiasi stimolo'],
+     [3,'Al richiamo verbale','Dopo richiesta a voce normale o alta'],
+     [2,'Allo stimolo doloroso','Dopo stimolo pressorio'],
+     [1,'Occhi chiusi','Non li apre mai, senza fattori che interferiscono'],
      ['NT','Non testabile','Occhi chiusi per una causa locale (es. edema, trauma)']]},
    {k:'V', t:'Risposta verbale (V)', o:[
-     [5,'Orientata','Dice correttamente nome, luogo e data'],
+     [5,'Appropriata e coerente','Dice correttamente nome, luogo e data'],
      [4,'Confusa','Non orientata, ma la comunicazione è coerente'],
-     [3,'Parole','Singole parole comprensibili'],
-     [2,'Suoni','Solo lamenti o gemiti'],
-     [1,'Nessuna','Nessuna risposta udibile, senza fattori che interferiscono'],
+     [3,'Pronuncia parole incoerenti','Singole parole comprensibili, senza una conversazione'],
+     [2,'Emette solo lamenti','Suoni o gemiti, nessuna parola'],
+     [1,'Nessuna risposta','Nessun suono, senza fattori che interferiscono'],
      ['NT','Non testabile','Fattore che impedisce di parlare (es. tubo endotracheale, tracheostomia)']]},
    {k:'M', t:'Risposta motoria (M)', h:'Valuta gli arti superiori. Se i due lati sono diversi, conta la risposta migliore.', o:[
-     [6,'Obbedisce ai comandi','Esegue una richiesta in due parti (es. stringi e rilascia la mano)'],
-     [5,'Localizza','Porta la mano sopra la clavicola verso lo stimolo su capo o collo'],
-     [4,'Flessione normale','Piega il gomito rapidamente, movimento non chiaramente anomalo'],
-     [3,'Flessione anormale','Piega il gomito, movimento chiaramente anomalo'],
-     [2,'Estensione','Estende il gomito'],
-     [1,'Nessuna','Nessun movimento, senza fattori che interferiscono'],
+     [6,'Motilità volontaria ed esecuzione di ordini semplici','Esegue una richiesta in due parti (es. stringi e rilascia la mano)'],
+     [5,'Localizza lo stimolo doloroso e lo allontana','Porta la mano sopra la clavicola verso lo stimolo su capo o collo'],
+     [4,'Risposta in allontanamento allo stimolo doloroso','Flessione normale: piega il gomito rapidamente, movimento non chiaramente anomalo'],
+     [3,'Risposta in flessione anormale','Piega il gomito, movimento chiaramente anomalo'],
+     [2,'Risposta in estensione','Estende il gomito'],
+     [1,'Nessuna risposta','Nessun movimento, senza fattori che interferiscono'],
      ['NT','Non testabile','Paralisi o altro fattore limitante']]}],
   res(v){
    const p=['E','V','M'].map(k=>k+(v[k]===undefined?'–':v[k]==='NT'?' NT':v[k])).join(' · ');
@@ -119,9 +119,11 @@ const S = {
    const b=n<=8?['bad','grave (3–8)']:n<=12?['warn','moderato (9–12)']:['ok','lieve (13–15)'];
    return {n:n,c:b[0],l:p,x:'Nel trauma cranico: '+b[1]};
   },
-  notes:['Stimolo pressorio: pinza del trapezio, pressione sovraorbitaria, retromandibolare o sul lato distale dell’indice, per 1–2 secondi. Lo standard internazionale non raccomanda lo sfregamento dello sterno né la pressione sul letto ungueale. Rispettare le controindicazioni dei singoli siti (es. fratture).',
+  tr:'Voci in italiano: Nurse24.it. Fa eccezione la motoria 3, indicata come «flessione anormale» secondo lo standard internazionale (Nurse24.it riporta «flessione finalistica»). Le descrizioni sotto le voci sono una traduzione di lavoro.',
+  notes:['Stimolo doloroso (pressorio): pinza del trapezio, pressione sovraorbitaria, retromandibolare o sul lato distale dell’indice, per 1–2 secondi. Lo standard internazionale non raccomanda lo sfregamento dello sterno né la pressione sul letto ungueale. Rispettare le controindicazioni dei singoli siti (es. fratture).',
          'Le fasce lieve, moderato e grave valgono per il trauma cranico.'],
-  src:[['Teasdale G, Jennett B. Assessment of coma and impaired consciousness. Lancet 1974;2:81-84',null],
+  src:[['Nurse24.it, La Glasgow Coma Scale (voci in italiano)','https://www.nurse24.it/studenti/scale-di-valutazione/la-glasgow-coma-scale.html'],
+       ['Teasdale G, Jennett B. Assessment of coma and impaired consciousness. Lancet 1974;2:81-84',null],
        ['GCS Assessment Aid, glasgowcomascale.org','https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf'],
        ['Cook NF et al. The Glasgow Coma Scale: an international standard for education and practice with adults. Br J Neurosci Nurs 2025;21(Sup1c):S1-S36','https://doi.org/10.12968/bjnn.2025.21.Sup1c.S1'],
        ['Fasce di gravità: StatPearls, Glasgow Coma Scale','https://www.ncbi.nlm.nih.gov/books/NBK513298/']]
@@ -198,7 +200,7 @@ function scale(id){
       :i.o.map(a=>opt(i.k,a[0],a[0]==='NT'?'NT':s.single?sgn(a[0]):a[0],a[1],a[2])).join('');
     return `<fieldset><legend>${i.t}</legend>${i.h?`<p class="hint">${i.h}</p>`:''}${o}</fieldset>`;}).join('')
    +`<div class="bar" id="bar"><span class="num" id="num"></span><div role="status" aria-live="polite"><div class="lab" id="lab"></div><div class="txt" id="txt"></div></div><button type="reset">Azzera</button></div></form>
-   <section class="src"><h2>Note e fonti</h2><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>Testo italiano: traduzione di lavoro, non versione validata.</li></ul><ul>${s.src.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('')}</ul></section>`;
+   <section class="src"><h2>Note e fonti</h2><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>${s.tr||'Testo italiano: traduzione di lavoro, non versione validata.'}</li></ul><ul>${s.src.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('')}</ul></section>`;
   const f=main.querySelector('form');
   const show=()=>{const r=s.res(v);$('bar').className='bar '+r.c;$('num').textContent=r.n;$('lab').textContent=r.l;$('txt').textContent=r.x;};
   f.addEventListener('change',e=>{const t=e.target;v[t.name]=t.value==='NT'?'NT':Number(t.value);show();});
