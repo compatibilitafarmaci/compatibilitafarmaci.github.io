@@ -9,14 +9,14 @@
 <style>
 :root{
   --bg:#f3f6f8; --surface:#ffffff; --ink:#14232c; --muted:#5a6b75; --line:#d5dee4; --accent:#16465c;
-  --bad:#b3261e; --bad-bg:#fbe4e2; --info:#16465c; --info-bg:#e1edf3;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --info:#16465c; --info-bg:#e1edf3; --ok:#1e7a46; --ok-bg:#e3f3e9; --warn:#a15c00; --warn-bg:#fff1d6; --on:#ffffff;
   --display:"IBM Plex Sans Condensed","Roboto Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#0f171c; --surface:#172229; --ink:#e4ecf0; --muted:#9aabb5; --line:#2b3a43; --accent:#7cc0dc;
-    --bad:#ff8a80; --bad-bg:#401a18; --info:#7cc0dc; --info-bg:#183442; color-scheme:dark;}
+    --bad:#ff8a80; --bad-bg:#401a18; --info:#7cc0dc; --info-bg:#183442; --ok:#6fd39a; --ok-bg:#163526; --warn:#f2b45a; --warn-bg:#3a2a10; --on:#0f171c; color-scheme:dark;}
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -30,23 +30,185 @@ h1{font:700 1.6rem/1.1 var(--display);margin:0;letter-spacing:.01em;text-wrap:ba
 .top a:hover,.back:hover{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .foot{color:var(--muted);font-size:.82rem;margin:0}
-.box{background:var(--surface);border:1px solid var(--line);border-left:10px solid var(--accent);border-radius:10px;padding:18px;display:grid;gap:6px}
-.box h2{font:700 1.2rem var(--display);margin:0;color:var(--accent)}
-.box p{margin:0;color:var(--muted)}
+
+.top{display:flex;gap:18px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{display:grid;align-content:start;gap:8px;min-height:170px;padding:22px 20px;background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;color:var(--ink);text-decoration:none}
+.tile h2{font:700 1.7rem/1.1 var(--display);margin:0;color:var(--accent)}
+.tile p{margin:0;color:var(--muted);font-size:.95rem}
+.tile .rng{justify-self:start;background:var(--info-bg);color:var(--info);font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.tile:hover{border-color:var(--accent)}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.93rem;margin:0}
+form{display:grid;gap:16px}
+fieldset{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px 14px;margin:0;min-width:0;display:grid;gap:8px}
+legend{float:left;width:100%;font:700 1.1rem/1.25 var(--display);color:var(--accent);padding:0}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.opt{position:relative;display:grid;grid-template-columns:3rem 1fr;gap:12px;align-items:center;min-height:52px;padding:8px 12px 8px 8px;border:2px solid var(--line);border-radius:9px;cursor:pointer;background:var(--bg)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .pt{display:grid;place-items:center;min-height:38px;border-radius:7px;background:var(--info-bg);color:var(--info);font:700 1.15rem var(--display);font-variant-numeric:tabular-nums}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
+.opt:hover{border-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--info-bg)}
+.opt:has(input:checked) .pt{background:var(--accent);color:var(--on)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{position:sticky;bottom:0;z-index:2;background:var(--surface);border:1px solid var(--line);border-left:10px solid var(--muted);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;box-shadow:0 -4px 16px rgba(0,0,0,.14)}
+.bar .num{font:700 2rem/1 var(--display);font-variant-numeric:tabular-nums;min-width:2.6rem;text-align:center}
+.bar .lab{font-weight:700;line-height:1.25}
+.bar .txt{font-size:.87rem;color:var(--muted);line-height:1.35}
+.bar.ok{border-left-color:var(--ok)}.bar.ok .num,.bar.ok .lab{color:var(--ok)}
+.bar.warn{border-left-color:var(--warn)}.bar.warn .num,.bar.warn .lab{color:var(--warn)}
+.bar.bad{border-left-color:var(--bad)}.bar.bad .num,.bar.bad .lab{color:var(--bad)}
+.bar.info{border-left-color:var(--accent)}.bar.info .num,.bar.info .lab{color:var(--accent)}
+button{font:600 .95rem var(--body);color:var(--info);background:var(--info-bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.src{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.88rem;display:grid;gap:8px}
+.src h2{font:700 1rem var(--display);margin:0}
+.src p,.src ul{margin:0}.src ul{padding-left:1.1rem;display:grid;gap:5px}
+.src a{color:var(--accent)}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+@media (max-width:480px){.bar{gap:4px 10px}.bar .num{font-size:1.7rem;min-width:2.1rem}button{padding:0 10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="top"><a href="./">← Home</a></nav>
+  <nav class="top" aria-label="Navigazione"><a href="./">← Home</a><a href="#" id="back" hidden>← Scale di valutazione</a></nav>
   <header>
     <span class="test">Versione test – non usare</span>
-    <h1>Scale di valutazione</h1>
+    <h1 id="title" tabindex="-1">Scale di valutazione</h1>
+    <p class="sub" id="sub"></p>
   </header>
-  <section class="box">
-    <h2>Sezione in preparazione</h2>
-    <p>I contenuti di questa sezione saranno aggiunti a breve.</p>
-  </section>
-  <p class="foot">Elaborazione di Andrea Giannini.</p>
+  <main id="main" style="display:grid;gap:16px"></main>
+  <p class="foot">Elaborazione di Andrea Giannini. Il punteggio non sostituisce la valutazione clinica né le procedure aziendali. Nessun dato viene salvato o inviato: ogni volta che si riapre una scala si riparte da zero.</p>
 </div>
+<script>
+(function(){
+const S = {
+ 'gcs': {
+  abbr:'GCS', name:'Glasgow Coma Scale', range:'3–15', desc:'Livello di coscienza: apertura degli occhi, risposta verbale, risposta motoria.',
+  how:'Osserva, parla, poi stimola. Per ogni componente scegli la migliore risposta ottenuta. Se una componente non è valutabile scegli NT, non 1.',
+  items:[
+   {k:'E', t:'Apertura degli occhi (E)', o:[
+     [4,'Spontanea','Occhi aperti prima di qualsiasi stimolo'],
+     [3,'Al suono','Dopo richiesta a voce normale o alta'],
+     [2,'Alla pressione','Dopo stimolo pressorio (doloroso)'],
+     [1,'Nessuna','Mai, senza fattori che interferiscono'],
+     ['NT','Non testabile','Occhi chiusi per una causa locale (es. edema, trauma)']]},
+   {k:'V', t:'Risposta verbale (V)', o:[
+     [5,'Orientata','Dice correttamente nome, luogo e data'],
+     [4,'Confusa','Non orientata, ma la comunicazione è coerente'],
+     [3,'Parole','Singole parole comprensibili'],
+     [2,'Suoni','Solo lamenti o gemiti'],
+     [1,'Nessuna','Nessuna risposta udibile, senza fattori che interferiscono'],
+     ['NT','Non testabile','Fattore che impedisce di parlare (es. tubo endotracheale, tracheostomia)']]},
+   {k:'M', t:'Risposta motoria (M)', h:'Valuta gli arti superiori. Se i due lati sono diversi, conta la risposta migliore.', o:[
+     [6,'Obbedisce ai comandi','Esegue una richiesta in due parti (es. stringi e rilascia la mano)'],
+     [5,'Localizza','Porta la mano sopra la clavicola verso lo stimolo su capo o collo'],
+     [4,'Flessione normale','Piega il gomito rapidamente, movimento non chiaramente anomalo'],
+     [3,'Flessione anormale','Piega il gomito, movimento chiaramente anomalo'],
+     [2,'Estensione','Estende il gomito'],
+     [1,'Nessuna','Nessun movimento, senza fattori che interferiscono'],
+     ['NT','Non testabile','Paralisi o altro fattore limitante']]}],
+  res(v){
+   const p=['E','V','M'].map(k=>k+(v[k]===undefined?'–':v[k]==='NT'?' NT':v[k])).join(' · ');
+   const miss=['E','V','M'].filter(k=>v[k]===undefined).length;
+   if(miss) return {n:'–',c:'',l:p,x:'Incompleta: '+(miss===1?'manca 1 componente':'mancano '+miss+' componenti')};
+   if(['E','V','M'].some(k=>v[k]==='NT')) return {n:'NT',c:'info',l:p,x:'Con una componente NT il totale non si calcola: riporta le singole componenti.'};
+   const n=v.E+v.V+v.M;
+   const b=n<=8?['bad','grave (3–8)']:n<=12?['warn','moderato (9–12)']:['ok','lieve (13–15)'];
+   return {n:n,c:b[0],l:p,x:'Nel trauma cranico: '+b[1]};
+  },
+  notes:['Stimolo pressorio: pinza del trapezio, pressione sovraorbitaria, retromandibolare o sul lato distale dell’indice, per 1–2 secondi. Lo standard internazionale non raccomanda lo sfregamento dello sterno né la pressione sul letto ungueale. Rispettare le controindicazioni dei singoli siti (es. fratture).',
+         'Le fasce lieve, moderato e grave valgono per il trauma cranico.'],
+  src:[['Teasdale G, Jennett B. Assessment of coma and impaired consciousness. Lancet 1974;2:81-84',null],
+       ['GCS Assessment Aid, glasgowcomascale.org','https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf'],
+       ['Cook NF et al. The Glasgow Coma Scale: an international standard for education and practice with adults. Br J Neurosci Nurs 2025;21(Sup1c):S1-S36','https://doi.org/10.12968/bjnn.2025.21.Sup1c.S1'],
+       ['Fasce di gravità: StatPearls, Glasgow Coma Scale','https://www.ncbi.nlm.nih.gov/books/NBK513298/']]
+ },
+ 'rass': {
+  abbr:'RASS', name:'Richmond Agitation-Sedation Scale', range:'da +4 a −5', desc:'Livello di agitazione o di sedazione.',
+  how:'Segui i tre passaggi in ordine e fermati al primo in cui trovi la risposta del paziente.',
+  single:true,
+  items:[
+   {k:'R', t:'1. Osserva il paziente', h:'Se è vigile, irrequieto o agitato, scegli qui.', o:[
+     [4,'Combattivo','Violento, pericolo immediato per il personale'],
+     [3,'Molto agitato','Tira o rimuove tubi o cateteri, oppure è aggressivo'],
+     [2,'Agitato','Movimenti frequenti e afinalistici, contrasta il ventilatore'],
+     [1,'Irrequieto','Ansioso, ma i movimenti non sono aggressivi né vigorosi'],
+     [0,'Vigile e calmo','']]},
+   {k:'R', t:'2. Se non è vigile: chiamalo per nome', h:'Chiedigli di aprire gli occhi e guardarti.', o:[
+     [-1,'Sonnolento','Non del tutto vigile, ma alla voce resta sveglio con contatto visivo per più di 10 secondi'],
+     [-2,'Sedazione lieve','Alla voce si sveglia brevemente con contatto visivo, meno di 10 secondi'],
+     [-3,'Sedazione moderata','Alla voce si muove o apre gli occhi, ma senza contatto visivo']]},
+   {k:'R', t:'3. Se non risponde alla voce: stimolo fisico', h:'Scuoti la spalla e/o sfrega lo sterno (procedura originale RASS).', o:[
+     [-4,'Sedazione profonda','Nessuna risposta alla voce, ma si muove o apre gli occhi allo stimolo fisico'],
+     [-5,'Non risvegliabile','Nessuna risposta alla voce né allo stimolo fisico']]}],
+  res(v){
+   if(v.R===undefined) return {n:'–',c:'',l:'Scegli il livello',x:'Osserva, chiama, stimola'};
+   const all=S.rass.items.flatMap(i=>i.o); const o=all.find(a=>a[0]===v.R);
+   return {n:sgn(v.R),c:v.R===0?'ok':'info',l:o[1],x:v.R>0?'Agitazione':v.R<0?'Sedazione':'Né agitato né sedato'};
+  },
+  notes:['In presenza di blocco neuromuscolare la scala non è interpretabile.'],
+  src:[['Sessler CN, Gosnell MS, Grap MJ, et al. The Richmond Agitation-Sedation Scale: validity and reliability in adult intensive care unit patients. Am J Respir Crit Care Med 2002;166(10):1338-1344','https://doi.org/10.1164/rccm.2107138']]
+ },
+ 'ea-diva': {
+  abbr:'EA-DIVA', name:'Enhanced Adult DIVA score', range:'0–12', desc:'Rischio di accesso venoso periferico difficile nell’adulto.',
+  how:'Rispondi a tutti gli 8 item. Ogni risposta «Sì» aggiunge i punti indicati.',
+  items:[
+   {k:'a', t:'1. Storia di accesso venoso periferico difficile', yn:3},
+   {k:'b', t:'2. Deplezione del patrimonio venoso', h:'Pregressa chemioterapia, abuso di droghe per via endovenosa o precedenti venipunture.', yn:2},
+   {k:'c', t:'3. Disturbo della coagulazione', h:'Coagulopatia e/o terapia anticoagulante o antiaggregante.', yn:1},
+   {k:'d', t:'4. Patologia neurovascolare', h:'Neuropatia periferica e/o vasculopatia.', yn:1},
+   {k:'e', t:'5. Esame della cute', h:'Cute scura, spessa o fragile.', yn:1},
+   {k:'f', t:'6. Sovrappeso', h:'BMI superiore a 25.', yn:1},
+   {k:'g', t:'7. Valutazione della vena', h:'Vena non visibile, non palpabile, mobile o tortuosa.', yn:2},
+   {k:'h', t:'8. Disponibilità di un solo lato', h:'Un solo arto superiore utilizzabile.', yn:1}],
+  res(v){
+   const ks=S['ea-diva'].items.map(i=>i.k), done=ks.filter(k=>v[k]!==undefined), n=done.reduce((s,k)=>s+v[k],0), miss=ks.length-done.length;
+   if(!done.length) return {n:'–',c:'',l:'0 di 8 item',x:'Rispondi a tutti gli item'};
+   if(miss && n<=8) return {n:n,c:'',l:'Parziale: '+done.length+' di 8 item',x:miss===1?'Manca 1 item':'Mancano '+miss+' item'};
+   const part=miss?' (parziale, '+done.length+' di 8 item)':'';
+   if(n>8) return {n:n,c:'bad',l:'Accesso difficile probabile'+part,x:'Oltre 8: usare tecniche avanzate o inviare a uno specialista.'};
+   if(n===8) return {n:n,c:'warn',l:'Al limite del cut-off',x:'Lo studio originale usa >8, quello in Pronto Soccorso conta ≥8.'};
+   if(n>=6) return {n:n,c:'warn',l:'Sotto il cut-off originale (>8)',x:'In Pronto Soccorso la soglia ottimale per la guida ecografica è risultata 6.'};
+   return {n:n,c:'ok',l:'Sotto le soglie pubblicate',x:'Meno di 6 punti: rischio più basso, non assente.'};
+  },
+  notes:['Cut-off originale (chirurgia, 1006 pazienti): punteggio >8; sensibilità 85,5%, specificità 89,2%, PPV 56%, NPV 97,5%, AUC 0,94. Accesso «difficile» = più di 3 tentativi.',
+         'Pronto Soccorso (1280 pazienti): soglia 6 per scegliere la guida ecografica; sensibilità 96,52%, specificità 81,37%.'],
+  src:[['Civetta G, Cortesi S, Mancardi M, et al. EA-DIVA score (Enhanced Adult DIVA score): a new scale to predict difficult preoperative venous cannulation in adult surgical patients. J Vasc Access 2019;20(3):281-289 (Tab. 3)','https://doi.org/10.1177/1129729818804994'],
+       ['Petta D, Longobucco Y, Magi CE, et al. Implementation of the enhanced adult DIVA score in an emergency department: a prospective observational study. J Vasc Access 2025;26(6):1888-1894','https://doi.org/10.1177/11297298241312457']]
+ }
+};
+const $=id=>document.getElementById(id);
+const sgn=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+const main=$('main');
+function opt(name,val,pt,b,d){return `<label class="opt"><input type="radio" name="${name}" value="${val}"><span class="pt">${pt}</span><span><b>${b}</b>${d?`<small>${d}</small>`:''}</span></label>`;}
+function list(){
+  document.title='VERSIONE TEST (NON USARE) – Scale di valutazione';
+  $('title').textContent='Scale di valutazione'; $('sub').textContent='Scegli una scala.'; $('back').hidden=true;
+  main.innerHTML='<nav class="tiles" aria-label="Scale">'+Object.entries(S).map(([k,s])=>`<a class="tile" href="#${k}"><h2>${s.abbr}</h2><p><b>${s.name}</b></p><p>${s.desc}</p><span class="rng">Punteggio ${s.range}</span></a>`).join('')+'</nav>';
+}
+function scale(id){
+  const s=S[id]; let v={};
+  document.title='VERSIONE TEST (NON USARE) – '+s.abbr;
+  $('title').textContent=s.abbr; $('sub').textContent=s.name+' · punteggio '+s.range; $('back').hidden=false;
+  main.innerHTML=`<p class="how">${s.how}</p><form autocomplete="off">`+s.items.map(i=>{
+    const o=i.yn!==undefined?`<div class="two">${opt(i.k,0,'0','No','')}${opt(i.k,i.yn,'+'+i.yn,'Sì','')}</div>`
+      :i.o.map(a=>opt(i.k,a[0],a[0]==='NT'?'NT':s.single?sgn(a[0]):a[0],a[1],a[2])).join('');
+    return `<fieldset><legend>${i.t}</legend>${i.h?`<p class="hint">${i.h}</p>`:''}${o}</fieldset>`;}).join('')
+   +`<div class="bar" id="bar"><span class="num" id="num"></span><div role="status" aria-live="polite"><div class="lab" id="lab"></div><div class="txt" id="txt"></div></div><button type="reset">Azzera</button></div></form>
+   <section class="src"><h2>Note e fonti</h2><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>Testo italiano: traduzione di lavoro, non versione validata.</li></ul><ul>${s.src.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('')}</ul></section>`;
+  const f=main.querySelector('form');
+  const show=()=>{const r=s.res(v);$('bar').className='bar '+r.c;$('num').textContent=r.n;$('lab').textContent=r.l;$('txt').textContent=r.x;};
+  f.addEventListener('change',e=>{const t=e.target;v[t.name]=t.value==='NT'?'NT':Number(t.value);show();});
+  f.addEventListener('reset',()=>{v={};show();window.scrollTo(0,0);});
+  f.addEventListener('submit',e=>e.preventDefault());
+  show();
+}
+function route(){const id=decodeURIComponent(location.hash.slice(1)); S[id]?scale(id):list(); window.scrollTo(0,0);}
+window.addEventListener('hashchange',route); route();
+})();
+</script>
 </body>
 </html>
