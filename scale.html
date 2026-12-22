@@ -106,7 +106,7 @@ const S = {
      [6,'Motilità volontaria ed esecuzione di ordini semplici','Esegue una richiesta in due parti (es. stringi e rilascia la mano)'],
      [5,'Localizza lo stimolo doloroso e lo allontana','Porta la mano sopra la clavicola verso lo stimolo su capo o collo'],
      [4,'Risposta in allontanamento allo stimolo doloroso','Flessione normale: piega il gomito rapidamente, movimento non chiaramente anomalo'],
-     [3,'Risposta in flessione anormale','Piega il gomito, movimento chiaramente anomalo'],
+     [3,'Risposta in flessione finalistica','Piega il gomito, movimento chiaramente anomalo'],
      [2,'Risposta in estensione','Estende il gomito'],
      [1,'Nessuna risposta','Nessun movimento, senza fattori che interferiscono'],
      ['NT','Non testabile','Paralisi o altro fattore limitante']]}],
@@ -119,7 +119,7 @@ const S = {
    const b=n<=8?['bad','grave (3–8)']:n<=12?['warn','moderato (9–12)']:['ok','lieve (13–15)'];
    return {n:n,c:b[0],l:p,x:'Nel trauma cranico: '+b[1]};
   },
-  tr:'Voci in italiano: Nurse24.it. Fa eccezione la motoria 3, indicata come «flessione anormale» secondo lo standard internazionale (Nurse24.it riporta «flessione finalistica»). Le descrizioni sotto le voci sono una traduzione di lavoro.',
+  tr:'Voci in italiano: Nurse24.it. La motoria 3 corrisponde alla «flessione anormale» (abnormal flexion) dello standard internazionale. Le descrizioni sotto le voci sono una traduzione di lavoro.',
   notes:['Stimolo doloroso (pressorio): pinza del trapezio, pressione sovraorbitaria, retromandibolare o sul lato distale dell’indice, per 1–2 secondi. Lo standard internazionale non raccomanda lo sfregamento dello sterno né la pressione sul letto ungueale. Rispettare le controindicazioni dei singoli siti (es. fratture).',
          'Le fasce lieve, moderato e grave valgono per il trauma cranico.'],
   src:[['Nurse24.it, La Glasgow Coma Scale (voci in italiano)','https://www.nurse24.it/studenti/scale-di-valutazione/la-glasgow-coma-scale.html'],
