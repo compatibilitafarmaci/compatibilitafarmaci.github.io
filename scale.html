@@ -119,11 +119,10 @@ const S = {
    const b=n<=8?['bad','grave (3–8)']:n<=12?['warn','moderato (9–12)']:['ok','lieve (13–15)'];
    return {n:n,c:b[0],l:p,x:'Nel trauma cranico: '+b[1]};
   },
-  tr:'Voci in italiano: Nurse24.it. La motoria 3 corrisponde alla «flessione anormale» (abnormal flexion) dello standard internazionale. Le descrizioni sotto le voci sono una traduzione di lavoro.',
+  tr:'',
   notes:['Stimolo doloroso (pressorio): pinza del trapezio, pressione sovraorbitaria, retromandibolare o sul lato distale dell’indice, per 1–2 secondi. Lo standard internazionale non raccomanda lo sfregamento dello sterno né la pressione sul letto ungueale. Rispettare le controindicazioni dei singoli siti (es. fratture).',
          'Le fasce lieve, moderato e grave valgono per il trauma cranico.'],
-  src:[['Nurse24.it, La Glasgow Coma Scale (voci in italiano)','https://www.nurse24.it/studenti/scale-di-valutazione/la-glasgow-coma-scale.html'],
-       ['Teasdale G, Jennett B. Assessment of coma and impaired consciousness. Lancet 1974;2:81-84',null],
+  src:[['Teasdale G, Jennett B. Assessment of coma and impaired consciousness. Lancet 1974;2:81-84',null],
        ['GCS Assessment Aid, glasgowcomascale.org','https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf'],
        ['Cook NF et al. The Glasgow Coma Scale: an international standard for education and practice with adults. Br J Neurosci Nurs 2025;21(Sup1c):S1-S36','https://doi.org/10.12968/bjnn.2025.21.Sup1c.S1'],
        ['Fasce di gravità: StatPearls, Glasgow Coma Scale','https://www.ncbi.nlm.nih.gov/books/NBK513298/']]
@@ -200,7 +199,7 @@ function scale(id){
       :i.o.map(a=>opt(i.k,a[0],a[0]==='NT'?'NT':s.single?sgn(a[0]):a[0],a[1],a[2])).join('');
     return `<fieldset><legend>${i.t}</legend>${i.h?`<p class="hint">${i.h}</p>`:''}${o}</fieldset>`;}).join('')
    +`<div class="bar" id="bar"><span class="num" id="num"></span><div role="status" aria-live="polite"><div class="lab" id="lab"></div><div class="txt" id="txt"></div></div><button type="reset">Azzera</button></div></form>
-   <section class="src"><h2>Note e fonti</h2><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}<li>${s.tr||'Testo italiano: traduzione di lavoro, non versione validata.'}</li></ul><ul>${s.src.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('')}</ul></section>`;
+   <section class="src"><h2>Note e fonti</h2><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}${s.tr===''?'':'<li>Testo italiano: traduzione di lavoro, non versione validata.</li>'}</ul><ul>${s.src.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('')}</ul></section>`;
   const f=main.querySelector('form');
   const show=()=>{const r=s.res(v);$('bar').className='bar '+r.c;$('num').textContent=r.n;$('lab').textContent=r.l;$('txt').textContent=r.x;};
   f.addEventListener('change',e=>{const t=e.target;v[t.name]=t.value==='NT'?'NT':Number(t.value);show();});
