@@ -87,34 +87,34 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 const S = {
  'gcs': {
   abbr:'GCS', name:'Glasgow Coma Scale', range:'3–15', desc:'Livello di coscienza: apertura degli occhi, risposta verbale, risposta motoria.',
-  how:'Osserva, parla, poi stimola. Per ogni componente scegli la migliore risposta ottenuta. Se una componente non è valutabile scegli NT, non 1.',
+  how:'Osserva, parla, poi stimola. Per ogni componente scegli la migliore risposta ottenuta. Se una componente non è valutabile scegli NV, non 1.',
   items:[
    {k:'E', t:'Apertura degli occhi (E)', o:[
      [4,'Spontaneamente','Occhi aperti prima di qualsiasi stimolo'],
      [3,'Al richiamo verbale','Dopo richiesta a voce normale o alta'],
      [2,'Allo stimolo doloroso','Dopo stimolo pressorio'],
      [1,'Occhi chiusi','Non li apre mai, senza fattori che interferiscono'],
-     ['NT','Non testabile','Occhi chiusi per una causa locale (es. edema, trauma)']]},
+     ['NV','Non valutabile','Occhi chiusi per una causa locale (es. edema, trauma)']]},
    {k:'V', t:'Risposta verbale (V)', o:[
      [5,'Appropriata e coerente','Dice correttamente nome, luogo e data'],
      [4,'Confusa','Non orientata, ma la comunicazione è coerente'],
-     [3,'Pronuncia parole incoerenti','Singole parole comprensibili, senza una conversazione'],
-     [2,'Emette solo lamenti','Suoni o gemiti, nessuna parola'],
+     [3,'Parole','Emette singole parole comprensibili'],
+     [2,'Suoni','Emette solo versi o lamenti, nessuna parola'],
      [1,'Nessuna risposta','Nessun suono, senza fattori che interferiscono'],
-     ['NT','Non testabile','Fattore che impedisce di parlare (es. tubo endotracheale, tracheostomia)']]},
+     ['NV','Non valutabile','Fattore che impedisce di parlare (es. tubo endotracheale, tracheostomia)']]},
    {k:'M', t:'Risposta motoria (M)', h:'Valuta gli arti superiori. Se i due lati sono diversi, conta la risposta migliore.', o:[
-     [6,'Motilità volontaria ed esecuzione di ordini semplici','Esegue una richiesta in due parti (es. stringi e rilascia la mano)'],
-     [5,'Localizza lo stimolo doloroso e lo allontana','Porta la mano sopra la clavicola verso lo stimolo su capo o collo'],
-     [4,'Risposta in allontanamento allo stimolo doloroso','Flessione normale: piega il gomito rapidamente, movimento non chiaramente anomalo'],
+     [6,'Obbedisce ai comandi','Esegue le due parti della richiesta (es. stringi e rilascia la mano)'],
+     [5,'Localizza','Porta la mano sopra la clavicola verso lo stimolo doloroso su testa o collo'],
+     [4,'Flessione normale','Flette rapidamente l’avambraccio, con caratteri prevalentemente normali, in allontanamento dal corpo'],
      [3,'Flessione anormale','Flette l’avambraccio con caratteri chiaramente anormali: risposta lenta e stereotipata, avambraccio verso il torace, pollice serrato, gambe estese'],
      [2,'Risposta in estensione','Estende il gomito'],
      [1,'Nessuna risposta','Nessun movimento, senza fattori che interferiscono'],
-     ['NT','Non testabile','Paralisi o altro fattore limitante']]}],
+     ['NV','Non valutabile','Paralisi o altro fattore limitante']]}],
   res(v){
-   const p=['E','V','M'].map(k=>k+(v[k]===undefined?'–':v[k]==='NT'?' NT':v[k])).join(' · ');
+   const p=['E','V','M'].map(k=>k+(v[k]===undefined?'–':v[k]==='NV'?' NV':v[k])).join(' · ');
    const miss=['E','V','M'].filter(k=>v[k]===undefined).length;
    if(miss) return {n:'–',c:'',l:p,x:'Incompleta: '+(miss===1?'manca 1 componente':'mancano '+miss+' componenti')};
-   if(['E','V','M'].some(k=>v[k]==='NT')) return {n:'NT',c:'info',l:p,x:'Con una componente NT il totale non si calcola: riporta le singole componenti.'};
+   if(['E','V','M'].some(k=>v[k]==='NV')) return {n:'NV',c:'info',l:p,x:'Con una componente NV il totale non si calcola: riporta le singole componenti.'};
    const n=v.E+v.V+v.M;
    const b=n<=8?['bad','grave (3–8)']:n<=12?['warn','moderato (9–12)']:['ok','lieve (13–15)'];
    return {n:n,c:b[0],l:p,x:'Nel trauma cranico: '+b[1]};
@@ -196,13 +196,13 @@ function scale(id){
   $('title').textContent=s.abbr; $('sub').textContent=s.name+' · punteggio '+s.range; $('back').hidden=false;
   main.innerHTML=`<p class="how">${s.how}</p><form autocomplete="off">`+s.items.map(i=>{
     const o=i.yn!==undefined?`<div class="two">${opt(i.k,0,'0','No','')}${opt(i.k,i.yn,'+'+i.yn,'Sì','')}</div>`
-      :i.o.map(a=>opt(i.k,a[0],a[0]==='NT'?'NT':s.single?sgn(a[0]):a[0],a[1],a[2])).join('');
+      :i.o.map(a=>opt(i.k,a[0],a[0]==='NV'?'NV':s.single?sgn(a[0]):a[0],a[1],a[2])).join('');
     return `<fieldset><legend>${i.t}</legend>${i.h?`<p class="hint">${i.h}</p>`:''}${o}</fieldset>`;}).join('')
    +`<div class="bar" id="bar"><span class="num" id="num"></span><div role="status" aria-live="polite"><div class="lab" id="lab"></div><div class="txt" id="txt"></div></div><button type="reset">Azzera</button></div></form>
    <section class="src"><h2>Note e fonti</h2><ul>${s.notes.map(n=>`<li>${n}</li>`).join('')}${s.tr===''?'':'<li>Testo italiano: traduzione di lavoro, non versione validata.</li>'}</ul><ul>${s.src.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</li>`).join('')}</ul></section>`;
   const f=main.querySelector('form');
   const show=()=>{const r=s.res(v);$('bar').className='bar '+r.c;$('num').textContent=r.n;$('lab').textContent=r.l;$('txt').textContent=r.x;};
-  f.addEventListener('change',e=>{const t=e.target;v[t.name]=t.value==='NT'?'NT':Number(t.value);show();});
+  f.addEventListener('change',e=>{const t=e.target;v[t.name]=t.value==='NV'?'NV':Number(t.value);show();});
   f.addEventListener('reset',()=>{v={};show();window.scrollTo(0,0);});
   f.addEventListener('submit',e=>e.preventDefault());
   show();
