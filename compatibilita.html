@@ -144,7 +144,7 @@ details.pairnote .note{padding:8px 0 0}
   const drugs = D.drugs;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  $('stamp').textContent = 'Ultima consultazione dati il ' + (D.consult || D.updated);
+  $('stamp').textContent = 'Ultima consultazione dati il ' + (D.consult || D.updated) + ' \u00b7 Prossima revisione entro febbraio 2027';
 
   const order = drugs.map((d,i)=>i).sort((a,b)=>drugs[a].n.localeCompare(drugs[b].n,'it'));
   for (const sel of [$('d1'),$('d2')]) {
