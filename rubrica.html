@@ -46,9 +46,8 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 .grp li:first-child{border-top:0}
 .grp b{font-weight:600}
 .grp small{display:block;color:var(--muted);font-size:.88rem}
-.nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.nums a{display:grid;place-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--info-bg);color:var(--info);font:700 1.15rem var(--display);font-variant-numeric:tabular-nums;text-decoration:none;white-space:nowrap}
-.nums a:hover{border-color:var(--accent)}
+.nums{display:grid;justify-items:end;gap:2px;font:700 1.3rem/1.25 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:900px){#lista{grid-template-columns:1fr 1fr;align-items:start}#lista .box{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -86,7 +85,7 @@ function draw(){
     const s=el('section','grp'),u=el('ul');s.append(el('h2','',g.gruppo),u);
     v.forEach(x=>{
       const li=el('li'),d=el('div'),n=el('div','nums');d.append(el('b','',x.nome));if(x.nota)d.append(el('small','',x.nota));
-      x.numeri.forEach(t=>{const a=el('a','',t);a.href='tel:'+cifre(t);a.setAttribute('aria-label','Chiama '+x.nome+', '+t);n.append(a);});
+      x.numeri.forEach(t=>n.append(el('span','',t)));
       li.append(d,n);u.append(li);});
     L.append(s);});
   if(!L.children.length)L.append(box('Nessun risultato','Prova con un’altra parola o con parte del numero.'));
