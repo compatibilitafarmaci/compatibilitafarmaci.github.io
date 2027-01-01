@@ -1,0 +1,17 @@
+// RUBRICA TELEFONICA - elenco dei numeri mostrati nella pagina rubrica.html
+//
+// COME SI SCRIVE
+// - Il nome di un gruppo va tra parentesi quadre, su una riga da solo.
+// - Sotto, una riga per ogni voce:  Nome | numero | nota
+// - La nota si puo' omettere.
+// - Se i numeri sono piu' di uno, separali con una virgola:  Nome | numero, numero | nota
+// - Le righe che iniziano con // non vengono mostrate nella pagina.
+//
+// ESEMPIO (numeri finti, non mostrati):
+// [Reparti]
+// Nome reparto | 0000
+// Altro reparto | 0000, 1111 | solo di notte
+//
+// SCRIVI I NUMERI QUI SOTTO
+
+
